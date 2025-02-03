@@ -1,6 +1,4 @@
-# INSTALL
-
-## Dependencies (best tested versions)
+# Dependencies (best tested versions)
 
 |          | Required for | URL | Version |
 | -------- | ------- | -------- | ------- |
@@ -27,7 +25,7 @@ pysqlcipher3     | SQLCipher      | https://github.com/rigglemania/pysqlcipher3 
 python           |                | http://www.python.org/                             |     3.6 |
 
 
-## Shortcuts (optional)
+# Shortcuts (optional)
 ```
 # ln -s path/to/patator.py /usr/local/bin/ftp_login
 # ln -s path/to/patator.py /usr/local/bin/http_fuzz
