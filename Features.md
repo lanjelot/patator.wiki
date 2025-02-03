@@ -1,3 +1,13 @@
+# Why
+
+Basically, I got tired of using Medusa, Hydra, Ncrack, Metasploit auxiliary modules, Nmap NSE scripts and the like because:
+
+* they either do not work or are not reliable (got me false negatives several times in the past)
+* they are not flexible enough (how to iterate over all wordlists, fuzz any module parameter)
+* they lack useful features (display progress or pause during execution)
+
+# Main features
+
 * No false negatives, as it is the user that decides what results to ignore based on:
   + status code of response
   + size of response
