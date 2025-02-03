@@ -1,5 +1,3 @@
-# CHANGELOG
-
 * v1.0 2023/10/09
   - updated Dockerfile to ubuntu-22.04
   - fixed bugs
