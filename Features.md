@@ -6,7 +6,7 @@ Basically, I got tired of using Medusa, Hydra, Ncrack, Metasploit auxiliary modu
 * they are not flexible enough (how to iterate over all wordlists, fuzz any module parameter)
 * they lack useful features (display progress or pause during execution)
 
-# Main features
+# Features
 
 * No false negatives, as it is the user that decides what results to ignore based on:
   + status code of response
