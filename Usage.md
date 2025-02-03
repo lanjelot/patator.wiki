@@ -6,7 +6,7 @@ $ <module> -h                   # if shortcuts were created
 ```
 
 There are global options and module options:
-* all global options start with - or --
+* all global options start with `-` or `--`
 * all module options are of the form `option=value`
 
 All module options are fuzzable:
@@ -101,12 +101,12 @@ Fuzz a parameter by iterating over the output of an external program.
 Use the `-x` option to do specific actions upon receiving specific responses.
 For example:
 
-Ignore responses with status code `200` *AND* a size within a specific range.
+Ignore responses with status code `200` **AND** a size within a specific range.
 ```
 ./module host=10.0.0.1 user=FILE0 -x ignore:code=200,size=57-74
 ```
 
-Ignore responses with status code `500` *OR* containing `Internal error`.
+Ignore responses with status code `500` **OR** containing `Internal error`.
 ```
 ./module host=10.0.0.1 user=FILE0 -x ignore:code=500 -x ignore:fgrep='Internal error'
 ```
@@ -115,7 +115,7 @@ Remember that conditions are ANDed within the same `-x` option, use multiple `-x
 
 ## Actions skip and free
 
-Stop testing the same value from keyword #0 after a valid combination is found.
+Stop testing the same value for keyword #0 after a valid combination is found.
 ```
 ./module data=FILE0.FILE1 -x skip=0:fgrep=Success
 ```
@@ -130,11 +130,11 @@ Stop testing the same combination after a valid match is found.
 During execution, failures may happen, such as a TCP connect timeout for example.
 By definition a failure is an exception that the module does not expect, and as a result the exception is caught upstream by the controller.
 
-Such exceptions, or failures, are not immediately reported to the user, the controller will retry 4 more times (see `--max-retries`) before reporting the failed payload to the user with the logging level "FAIL".
+Such exceptions, or failures, are not immediately reported to the user, the controller will retry 4 more times (see `--max-retries`) before reporting the failed payload to the user with the logging level `FAIL`.
 
 # Examples
 
-Read carefully the following examples to get a good understanding of how patator works.
+Read carefully the following examples to get a good understanding of how Patator works.
 
 ## FTP
 
@@ -144,10 +144,10 @@ $ ftp_login host=10.0.0.1 user=FILE0 password=FILE1 0=logins.txt 1=passwords.txt
 ```
 
 * If you get errors like `500 OOPS: priv_sock_get_cmd`, use `-x ignore,reset,retry:code=500` in order to retry the last login/password using a new TCP connection.
-Odd servers like vsftpd return this when they shut down the TCP connection (ie. max login attempts reached).
+This happens with some servers like [vsftpd](https://security.appspot.com/vsftpd.html) when they shut down the TCP connection (ie. max login attempts reached).
 * If you get errors like `too many connections from your IP address`, try decreasing the number of threads, the server may be enforcing a maximum number of concurrent connections.
 
-Same as before, but stop testing a user after his password is found.
+Same as before, but stop testing a username after their password was found.
 ```
 $ ftp_login ... -x free=user:code=0
 ```
@@ -165,12 +165,12 @@ $ ssh_login host=10.0.0.1 user=FILE0 password=FILE0 0=logins.txt -x ignore:mesg=
 ```
 * If you get errors like `Error reading SSH protocol banner ... Connection reset by peer`, try decreasing the number of threads, the server may be enforcing a maximum number of concurrent connections (eg. MaxStartups in OpenSSH).
 
-Brute-force several hosts and stop testing a host after a valid password is found.
+Brute-force several hosts and stop testing a host after a valid password was found.
 ```
 $ ssh_login host=FILE0 user=FILE1 password=FILE2 0=hosts.txt 1=logins.txt 2=passwords.txt -x free=host:code=0
 ```
 
-Same as previous, but stop testing a user on a host after his password is found.
+Same as previous, but stop testing a username on a host after their password was found.
 ```
 $ ssh_login host=FILE0 user=FILE1 password=FILE2 0=hosts.txt 1=logins.txt 2=passwords.txt -x free=host+user:code=0
 ```
@@ -232,7 +232,7 @@ $ http_fuzz url=http://localhost/FILE0 0=words.txt header='Cookie: SESSID=A2FD8B
 (d) Retry on 500 errors.
 ```
 
-* While other tools such as [webef](https://github.com/r1-/webef) or [ffuf](https://github.com/ffuf/ffuf) may be faster, they still lacked useful features (at the time in 2011) that prevented me from performing the following attacks.
+* While other tools like [webef](https://github.com/r1-/webef) or [ffuf](https://github.com/ffuf/ffuf) are faster, they still lack useful features (at the time in 2011) that would not allow me to perform the following attacks.
 
 Brute-force phpMyAdmin logon.
 ```
@@ -288,8 +288,8 @@ $ http_fuzz url='http://10.0.0.1/login?username=admin&password=_@@_FILE0_@@_' -e
 Brute-force logon that enforces two random nonces to be submitted along every POST.
 ```
 $ http_fuzz url=http://10.0.0.1/login method=POST body='user=admin&pass=FILE0&nonce1=_N1_&nonce2=_N2_' 0=passwords.txt accept_cookie=1 \
- before_urls=http://10.0.0.1/index before_egrep='_N1_:<input type="hidden" name="nonce1" value="(\w+)"|_N2_:name="nonce2" value="(\w+)"'
- (a)                               (b)
+    before_urls=http://10.0.0.1/index before_egrep='_N1_:<input type="hidden" name="nonce1" value="(\w+)"|_N2_:name="nonce2" value="(\w+)"'
+    (a)                               (b)
 (a) First, request the page that provides the nonces as hidden input fields.
 (b) Use regular expressions to extract the nonces that are to be submitted along the main request.
 ```
@@ -320,7 +320,7 @@ Brute-force authentication.
 ```
 $ smb_login host=10.0.0.1 user=FILE0 password=FILE1 0=logins.txt 1=passwords.txt -x ignore:fgrep=STATUS_LOGON_FAILURE
 ```
-* If you suddenly get `STATUS_ACCOUNT_LOCKED_OUT` errors for an account although it is not the first password you test on this account, then you must have locked it.
+* If you suddenly get `STATUS_ACCOUNT_LOCKED_OUT` errors for an account although it was not the first password you tested for this account, then you must have locked it.
 
 Pass-the-hash.
 ```
@@ -337,7 +337,7 @@ Brute-force usernames that root might be allowed to login as with no password (e
 $ rlogin_login host=10.0.0.1 luser=root user=FILE0 0=logins.txt persistent=0 -x ignore:fgrep=Password:
 ```
 
-Brute-force usernames that might be allowed to login as root with no password (eg. a /root/.rhosts file with the line "+ john").
+Brute-force usernames that might be allowed to login as root with no password (eg. a `/root/.rhosts` file with the line `+ john`).
 ```
 $ rlogin_login host=10.0.0.1 user=root luser=FILE0 0=logins.txt persistent=0 -x ignore:fgrep=Password:
 ```
@@ -351,7 +351,7 @@ $ mssql_login host=10.0.0.1 user=sa password=FILE0 0=passwords.txt -x ignore:fgr
 
 ## Oracle
 
-Beware, by default in Oracle, accounts are permanently locked out after 10 wrong passwords, except for the `SYS` account.
+Beware, by default Oracle accounts are permanently locked out after 10 wrong passwords, except for the `SYS` account.
 
 Brute-force authentication.
 ```
@@ -394,6 +394,7 @@ Brute-force authentication.
 $ vnc_login host=10.0.0.1 password=FILE0 0=passwords.txt --threads 1 \
     -x retry:fgrep!='Authentication failure' --max-retries -1 -x quit:code=0
     (b)                                      (b)              (c)
+
 (a) No need to use more than one thread.
 (b) Keep retrying the same password when we are blacklisted by the server.
 (c) Exit execution as soon as a valid password is found.
