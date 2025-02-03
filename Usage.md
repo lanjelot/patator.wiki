@@ -1,4 +1,4 @@
-# Usage
+# General
 
 ```
 $ python patator.py <module> -h # or
